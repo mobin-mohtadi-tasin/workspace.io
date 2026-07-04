@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  
+  --animate-slide-in: slide-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  @keyframes slide-in {
+    from {
+      transform: translateY(1rem) scale(0.95);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  @apply bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased relative min-h-screen;
+}
+
+/* Extremely Soft & Bright Ambient Glows (almost pure white background in light mode) */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -10;
+  pointer-events: none;
+  background: 
+    radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 15%, rgba(244, 63, 94, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(168, 85, 247, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 35% 85%, rgba(251, 191, 36, 0.04) 0%, transparent 40%);
+  transition: all 0.5s ease;
+}
+
+.dark body::before {
+  background: 
+    radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.22) 0%, transparent 50%),
+    radial-gradient(circle at 85% 20%, rgba(244, 63, 94, 0.18) 0%, transparent 50%),
+    radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.16) 0%, transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.12) 0%, transparent 45%);
+}
+
+/* Custom Scrollbar for modern look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 dark:bg-slate-800 rounded-full hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors;
+}
+
+/* Glassmorphism card classes (Super clean, bright and high contrast in light mode) */
+.glass-card {
+  @apply bg-white/90 dark:bg-slate-900/60 backdrop-blur-xl border border-white/90 dark:border-slate-800/60 shadow-md shadow-indigo-100/20 dark:shadow-none transition-all duration-300;
+}
+
+.glass-card-hover {
+  @apply hover:bg-white/95 dark:hover:bg-slate-900/85 hover:border-indigo-500/30 dark:hover:border-indigo-500/35 hover:shadow-lg hover:shadow-indigo-500/10 hover:-translate-y-0.5;
+}
